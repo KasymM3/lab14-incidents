@@ -1,0 +1,35 @@
+2026-11-26T15:12:20.145Z docker compose down
+docker compose up -d
+Grafana container before: e430b5548e59
+Grafana container after:  eb05e84b8dc6
+2026-11-26T15:12:41.717Z GET http://127.0.0.1:3000/api/dashboards/uid/shoplab-red -> 200
+Dashboard: ShopLab — RED (shoplab-red)
+
+Provisioned panels:
+1. Request rate by service and route (timeseries)
+2. HTTP 5xx ratio by service (timeseries)
+3. p95 latency by route (timeseries)
+4. Checkout error-budget burn rate (timeseries)
+5. Errors from shop and payments (logs)
+
+Verified units: reqps, percentunit, s. Time-series axis minima: 0. Burn thresholds: 6, 14.4.
+
+Prometheus config validation
+Checking /etc/prometheus/lab/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/lab/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/lab/rules.yml
+  SUCCESS: 10 rules found
+
+docker compose ps
+NAME                     IMAGE                       COMMAND                  SERVICE        CREATED          STATUS          PORTS
+shoplab-alertmanager-1   prom/alertmanager:v0.35.0   "/bin/alertmanager -…"   alertmanager   17 seconds ago   Up 17 seconds   127.0.0.1:9093->9093/tcp
+shoplab-alloy-1          grafana/alloy:v1.22.0       "/bin/alloy run --st…"   alloy          17 seconds ago   Up 16 seconds
+shoplab-grafana-1        grafana/grafana:13.3.1      "/run.sh"                grafana        17 seconds ago   Up 16 seconds   127.0.0.1:3000->3000/tcp
+shoplab-loki-1           grafana/loki:3.6.22         "/usr/bin/loki -conf…"   loki           17 seconds ago   Up 16 seconds   127.0.0.1:3100->3100/tcp
+shoplab-payments-1       shoplab-app:1               "python app.py"          payments       17 seconds ago   Up 16 seconds   8000/tcp
+shoplab-prometheus-1     prom/prometheus:v3.16.0     "/bin/prometheus --c…"   prometheus     17 seconds ago   Up 16 seconds   127.0.0.1:9090->9090/tcp
+shoplab-shop-1           shoplab-app:1               "python app.py"          shop           17 seconds ago   Up 15 seconds   127.0.0.1:8000->8000/tcp
+shoplab-traffic-1        shoplab-app:1               "python -u traffic.py"   traffic        17 seconds ago   Up 15 seconds   8000/tcp
+shoplab-webhook-1        python:3.12-slim            "python -u /receiver…"   webhook        17 seconds ago   Up 17 seconds

@@ -1,0 +1,3 @@
+webhook-1  | 2026-11-26T15:10:54.254763131Z /tickets [FIRING] ServiceHttpErrorRatioHigh {'job': 'payments', 'severity': 'ticket'} :: payments returned 7.009% HTTP 5xx over 5m
+webhook-1  | 2026-11-26T15:12:54.162509084Z /tickets [FIRING] CheckoutBurnSlow {'job': 'shop', 'severity': 'ticket'} :: Checkout error budget is burning at 6.1x over 6h
+webhook-1  | 2026-11-26T15:40:54.275014128Z /tickets [FIRING] ServiceHttpErrorRatioHigh {'job': 'payments', 'severity': 'ticket'} :: payments returned 10.56% HTTP 5xx over 5m

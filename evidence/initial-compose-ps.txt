@@ -1,0 +1,10 @@
+NAME                     IMAGE                       COMMAND                  SERVICE        CREATED          STATUS          PORTS
+shoplab-alertmanager-1   prom/alertmanager:v0.35.0   "/bin/alertmanager -…"   alertmanager   27 seconds ago   Up 26 seconds   127.0.0.1:9093->9093/tcp
+shoplab-alloy-1          grafana/alloy:v1.22.0       "/bin/alloy run --st…"   alloy          27 seconds ago   Up 26 seconds
+shoplab-grafana-1        grafana/grafana:13.3.1      "/run.sh"                grafana        27 seconds ago   Up 26 seconds   127.0.0.1:3000->3000/tcp
+shoplab-loki-1           grafana/loki:3.6.22         "/usr/bin/loki -conf…"   loki           27 seconds ago   Up 25 seconds   127.0.0.1:3100->3100/tcp
+shoplab-payments-1       shoplab-app:1               "python app.py"          payments       27 seconds ago   Up 25 seconds   8000/tcp
+shoplab-prometheus-1     prom/prometheus:v3.16.0     "/bin/prometheus --c…"   prometheus     27 seconds ago   Up 26 seconds   127.0.0.1:9090->9090/tcp
+shoplab-shop-1           shoplab-app:1               "python app.py"          shop           27 seconds ago   Up 26 seconds   127.0.0.1:8000->8000/tcp
+shoplab-traffic-1        shoplab-app:1               "python -u traffic.py"   traffic        27 seconds ago   Up 25 seconds   8000/tcp
+shoplab-webhook-1        python:3.12-slim            "python -u /receiver…"   webhook        27 seconds ago   Up 26 seconds

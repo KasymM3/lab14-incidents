@@ -1,0 +1,1415 @@
+{
+  "start": 1795704185,
+  "end": 1795704485,
+  "promql": {
+    "average": {
+      "query": "sum by (route) (rate(http_request_duration_seconds_sum{job=\"shop\"}[5m])) / sum by (route) (rate(http_request_duration_seconds_count{job=\"shop\"}[5m]))",
+      "response": [
+        {
+          "metric": {
+            "route": "/api/search"
+          },
+          "value": [
+            1795704485,
+            "0.11862823812242947"
+          ]
+        },
+        {
+          "metric": {
+            "route": "/api/checkout"
+          },
+          "value": [
+            1795704485,
+            "0.05879621291478087"
+          ]
+        }
+      ]
+    },
+    "p50": {
+      "query": "histogram_quantile(0.50, sum by (route, le) (rate(http_request_duration_seconds_bucket{job=\"shop\"}[5m])))",
+      "response": [
+        {
+          "metric": {
+            "route": "/api/search"
+          },
+          "value": [
+            1795704485,
+            "0.04182795698924731"
+          ]
+        },
+        {
+          "metric": {
+            "route": "/api/checkout"
+          },
+          "value": [
+            1795704485,
+            "0.06475265017667844"
+          ]
+        }
+      ]
+    },
+    "p95": {
+      "query": "histogram_quantile(0.95, sum by (route, le) (rate(http_request_duration_seconds_bucket{job=\"shop\"}[5m])))",
+      "response": [
+        {
+          "metric": {
+            "route": "/api/search"
+          },
+          "value": [
+            1795704485,
+            "1.2617021276595726"
+          ]
+        },
+        {
+          "metric": {
+            "route": "/api/checkout"
+          },
+          "value": [
+            1795704485,
+            "0.09647526501766784"
+          ]
+        }
+      ]
+    },
+    "slow_share": {
+      "query": "1 - sum(rate(http_request_duration_seconds_bucket{job=\"shop\",route=\"/api/search\",le=\"0.5\"}[5m])) / sum(rate(http_request_duration_seconds_count{job=\"shop\",route=\"/api/search\"}[5m]))",
+      "response": [
+        {
+          "metric": {},
+          "value": [
+            1795704485,
+            "0.0670103092783505"
+          ]
+        }
+      ]
+    },
+    "chart": {
+      "query": "label_replace(sum by (route) (rate(http_request_duration_seconds_sum{job=\"shop\",route=\"/api/search\"}[5m])) / sum by (route) (rate(http_request_duration_seconds_count{job=\"shop\",route=\"/api/search\"}[5m])), \"statistic\", \"average\", \"route\", \".*\") or label_replace(histogram_quantile(0.50, sum by (route, le) (rate(http_request_duration_seconds_bucket{job=\"shop\",route=\"/api/search\"}[5m]))), \"statistic\", \"p50\", \"route\", \".*\") or label_replace(histogram_quantile(0.95, sum by (route, le) (rate(http_request_duration_seconds_bucket{job=\"shop\",route=\"/api/search\"}[5m]))), \"statistic\", \"p95\", \"route\", \".*\")"
+    }
+  },
+  "logql": {
+    "slow": {
+      "query": "{service=\"shop\"} | json | path=\"/api/search\" | duration_ms > 500 | line_format `{{.duration_ms}}ms q={{.query}}`",
+      "response": [
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1008.6",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "tea laptop book phone lamp kazakh",
+            "request_id": "2efb49f1b2b340ab",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:46.530+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704406530786550",
+              "1008.6ms q=tea laptop book phone lamp kazakh"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1012.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair kazakh kazakh phone kazakh chair",
+            "request_id": "a1435e322530425f",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:48.472+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704288473220335",
+              "1012.7ms q=chair kazakh kazakh phone kazakh chair"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1015.9",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "tea tea phone tea shoes tea",
+            "request_id": "02d429d3a5ef473b",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:37.921+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704277922352696",
+              "1015.9ms q=tea tea phone tea shoes tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1043.2",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "phone book book tea bag chair",
+            "request_id": "df56c0bfd4de4c57",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:47:45.427+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704465427424692",
+              "1043.2ms q=phone book book tea bag chair"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1052.1",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "phone lamp shoes phone phone pen",
+            "request_id": "3f30eee4167c4489",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:51.108+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704291109341785",
+              "1052.1ms q=phone lamp shoes phone phone pen"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1054.9",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "kazakh bag shoes phone chair lamp",
+            "request_id": "5e70dfe4d00f437d",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:29.258+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704209258976729",
+              "1054.9ms q=kazakh bag shoes phone chair lamp"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1056.8",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair chair pen phone lamp kazakh",
+            "request_id": "8664840b43994daa",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:33.905+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704333905545047",
+              "1056.8ms q=chair chair pen phone lamp kazakh"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1068.9",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "bag phone tea bag bag chair",
+            "request_id": "6a691d4d727b4c68",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:47:53.043+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704473043441990",
+              "1068.9ms q=bag phone tea bag bag chair"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1077.4",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "bag kazakh bag shoes kazakh phone",
+            "request_id": "dc9c37b931564b34",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:09.014+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704189014521817",
+              "1077.4ms q=bag kazakh bag shoes kazakh phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1103.6",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "tea pen bag lamp lamp chair",
+            "request_id": "faf64466a93f49fb",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:21.639+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704381639840093",
+              "1103.6ms q=tea pen bag lamp lamp chair"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1106.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "tea tea tea bag shoes chair",
+            "request_id": "df1cc99654c8446c",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:47:08.989+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704428989838952",
+              "1106.7ms q=tea tea tea bag shoes chair"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1120.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop book tea book lamp tea",
+            "request_id": "f18e37e23b1a4559",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:26.121+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704386122142246",
+              "1120.7ms q=laptop book tea book lamp tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1121.6",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair book tea kazakh lamp lamp",
+            "request_id": "acf9f83cdf254933",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:29.251+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704389251510639",
+              "1121.6ms q=chair book tea kazakh lamp lamp"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1123.0",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "pen lamp phone pen shoes kazakh",
+            "request_id": "6c9127ed84654b94",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:36.019+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704276019360046",
+              "1123.0ms q=pen lamp phone pen shoes kazakh"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1128.6",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "lamp pen chair pen kazakh shoes",
+            "request_id": "4cc3775b3d4e42e0",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:48.202+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704348203095712",
+              "1128.6ms q=lamp pen chair pen kazakh shoes"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1130.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "phone phone phone shoes phone lamp",
+            "request_id": "fc638954494040e4",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:40.153+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704340154061139",
+              "1130.5ms q=phone phone phone shoes phone lamp"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1139.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "shoes pen chair kazakh phone tea",
+            "request_id": "deba0b5d64254eec",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:16.594+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704376594611832",
+              "1139.5ms q=shoes pen chair kazakh phone tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1148.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "pen tea shoes kazakh laptop kazakh",
+            "request_id": "9574dd29fa9444ec",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:47:48.354+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704468354949817",
+              "1148.7ms q=pen tea shoes kazakh laptop kazakh"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1155.1",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "book bag kazakh laptop tea book",
+            "request_id": "0af9b240811d4a52",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:48:04.548+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704484549081421",
+              "1155.1ms q=book bag kazakh laptop tea book"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1174.3",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair kazakh book tea lamp kazakh",
+            "request_id": "53db3399a1894246",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:48.071+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704228071450215",
+              "1174.3ms q=chair kazakh book tea lamp kazakh"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1191.2",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "phone pen shoes pen tea kazakh",
+            "request_id": "eccdf504e511458b",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:07.322+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704367322826045",
+              "1191.2ms q=phone pen shoes pen tea kazakh"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1193.6",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "shoes shoes tea bag chair book",
+            "request_id": "bc910eb899ea496f",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:35.319+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704395319800346",
+              "1193.6ms q=shoes shoes tea bag chair book"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1198.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop kazakh book pen pen bag",
+            "request_id": "4f7ccd969928471c",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:48:00.341+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704480342035538",
+              "1198.5ms q=laptop kazakh book pen pen bag"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1202.2",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "lamp bag book laptop chair tea",
+            "request_id": "84d7ee4fc2e34a05",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:57.881+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704237881812087",
+              "1202.2ms q=lamp bag book laptop chair tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1220.8",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "book tea bag chair phone phone",
+            "request_id": "7afca61575d045e3",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:59.925+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704359925743770",
+              "1220.8ms q=book tea bag chair phone phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1246.4",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "tea kazakh phone lamp laptop tea",
+            "request_id": "02df4cb45d904288",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:17.575+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704257575603970",
+              "1246.4ms q=tea kazakh phone lamp laptop tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1264.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "book kazakh kazakh pen tea bag",
+            "request_id": "9e09ba11fcde478d",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:45.105+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704405105391979",
+              "1264.7ms q=book kazakh kazakh pen tea bag"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1273.2",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair chair shoes laptop pen phone",
+            "request_id": "42d5b0f778494746",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:30.243+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704330244260203",
+              "1273.2ms q=chair chair shoes laptop pen phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1279.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "phone kazakh shoes phone bag book",
+            "request_id": "bf21b20cfc24442d",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:18.368+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704198368625475",
+              "1279.7ms q=phone kazakh shoes phone bag book"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1286.8",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop lamp lamp chair bag pen",
+            "request_id": "fae8e0a25d1f47b3",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:27.802+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704387802881134",
+              "1286.8ms q=laptop lamp lamp chair bag pen"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1304.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop shoes shoes kazakh pen bag",
+            "request_id": "a2a5e2b55e194bd0",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:49.939+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704289940114988",
+              "1304.5ms q=laptop shoes shoes kazakh pen bag"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1326.9",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop kazakh bag tea shoes tea",
+            "request_id": "57d36954242340bc",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:47:37.692+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704457693032616",
+              "1326.9ms q=laptop kazakh bag tea shoes tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1327.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "phone phone bag tea pen book",
+            "request_id": "6f08e1fc0d4247a4",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:27.531+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704267531895085",
+              "1327.5ms q=phone phone bag tea pen book"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1331.3",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "phone book shoes lamp tea phone",
+            "request_id": "d2c844067b5742e3",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:53.296+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704293297054793",
+              "1331.3ms q=phone book shoes lamp tea phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1340.4",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "tea book laptop chair shoes shoes",
+            "request_id": "d6d3bf6424c142f0",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:19.616+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704259616860393",
+              "1340.4ms q=tea book laptop chair shoes shoes"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1340.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair bag shoes kazakh pen tea",
+            "request_id": "2dac084b2b31440d",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:43.358+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704283358559288",
+              "1340.7ms q=chair bag shoes kazakh pen tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1343.8",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop pen bag tea tea tea",
+            "request_id": "faaad5ab1cdd4b64",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:06.153+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704246154154564",
+              "1343.8ms q=laptop pen bag tea tea tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1360.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop phone lamp laptop tea phone",
+            "request_id": "607e70a70e334d37",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:47:00.957+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704420957906628",
+              "1360.5ms q=laptop phone lamp laptop tea phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1360.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "lamp bag book bag pen phone",
+            "request_id": "6201e6e074c74dc2",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:47:36.200+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704456201238407",
+              "1360.7ms q=lamp bag book bag pen phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1371.9",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "pen laptop chair bag laptop phone",
+            "request_id": "73f16009af7f4d72",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:16.343+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704316344171392",
+              "1371.9ms q=pen laptop chair bag laptop phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1382.3",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "lamp laptop bag bag pen tea",
+            "request_id": "99ea15acf56a43d5",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:11.325+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704191325300893",
+              "1382.3ms q=lamp laptop bag bag pen tea"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1388.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "kazakh lamp book bag chair book",
+            "request_id": "e2f26d9f538a49e8",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:09.511+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704369511572741",
+              "1388.5ms q=kazakh lamp book bag chair book"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1389.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "shoes phone laptop tea pen pen",
+            "request_id": "d652dcdc479c4cb0",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:35.118+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704215118847365",
+              "1389.5ms q=shoes phone laptop tea pen pen"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1391.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "laptop tea laptop pen shoes shoes",
+            "request_id": "32722f3be15b4215",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:54.082+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704234082936345",
+              "1391.5ms q=laptop tea laptop pen shoes shoes"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1392.0",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "lamp bag chair lamp kazakh bag",
+            "request_id": "7b1fa82668e74598",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:02.341+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704362341723927",
+              "1392.0ms q=lamp bag chair lamp kazakh bag"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1402.8",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair shoes lamp phone kazakh book",
+            "request_id": "5ee07fd5154747f8",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:11.516+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704311517296934",
+              "1402.8ms q=chair shoes lamp phone kazakh book"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1420.2",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair pen bag tea kazakh phone",
+            "request_id": "6fd724ac9a3949fb",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:23.792+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704263793000457",
+              "1420.2ms q=chair pen bag tea kazakh phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "1430.3",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "tea bag shoes laptop tea pen",
+            "request_id": "9ab0d205400e4fac",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:46:48.946+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704408946694468",
+              "1430.3ms q=tea bag shoes laptop tea pen"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "937.7",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "kazakh tea kazakh laptop lamp book",
+            "request_id": "b9bf2463de0a4a83",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:23.121+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704203121926747",
+              "937.7ms q=kazakh tea kazakh laptop lamp book"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "941.1",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "lamp book lamp pen book shoes",
+            "request_id": "fa85fa3fc917467a",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:42.969+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704222969979293",
+              "941.1ms q=lamp book lamp pen book shoes"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "980.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "pen pen book kazakh book phone",
+            "request_id": "d923d9981b284919",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:43:20.357+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704200357538361",
+              "980.5ms q=pen pen book kazakh book phone"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "981.5",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "chair phone pen lamp tea shoes",
+            "request_id": "868c156586a74da8",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:45:50.749+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704350749542875",
+              "981.5ms q=chair phone pen lamp tea shoes"
+            ]
+          ]
+        },
+        {
+          "stream": {
+            "detected_level": "info",
+            "duration_ms": "995.8",
+            "level": "INFO",
+            "method": "GET",
+            "msg": "request",
+            "path": "/api/search",
+            "query": "lamp pen chair bag bag shoes",
+            "request_id": "f6a60ee536d04c02",
+            "service": "shop",
+            "service_extracted": "shop",
+            "service_name": "shop",
+            "status": "200",
+            "ts": "2026-11-26T14:44:30.461+00:00",
+            "version": "1.0.0"
+          },
+          "values": [
+            [
+              "1795704270462143666",
+              "995.8ms q=lamp pen chair bag bag shoes"
+            ]
+          ]
+        }
+      ]
+    },
+    "class_average": {
+      "query": "avg_over_time({service=\"shop\"} | json | path=\"/api/search\" | label_format query_class=`{{ if gt (len .query) 20 }}long{{ else }}short{{ end }}` | unwrap duration_ms | __error__=\"\" [5m]) by (query_class)",
+      "response": [
+        {
+          "metric": {
+            "query_class": "long"
+          },
+          "value": [
+            1795704485,
+            "1200.7886792452828"
+          ]
+        },
+        {
+          "metric": {
+            "query_class": "short"
+          },
+          "value": [
+            1795704485,
+            "40.78517006802717"
+          ]
+        }
+      ]
+    },
+    "class_count": {
+      "query": "sum by (query_class) (count_over_time({service=\"shop\"} | json | path=\"/api/search\" | label_format query_class=`{{ if gt (len .query) 20 }}long{{ else }}short{{ end }}` [5m]))",
+      "response": [
+        {
+          "metric": {
+            "query_class": "long"
+          },
+          "value": [
+            1795704485,
+            "53"
+          ]
+        },
+        {
+          "metric": {
+            "query_class": "short"
+          },
+          "value": [
+            1795704485,
+            "735"
+          ]
+        }
+      ]
+    }
+  }
+}

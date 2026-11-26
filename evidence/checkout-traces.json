@@ -1,0 +1,55 @@
+{
+  "lookup_query": "{service=\"shop\"} | json | path=\"/api/checkout\" | status=502 | upstream_status=500 | line_format `{{.request_id}}`",
+  "natural": {
+    "request_id": "a5c4377f63d6486a",
+    "time": 1795705609.3033082,
+    "query": "{service=~\"shop|payments\"} | json request_id=\"request_id\", path=\"path\", status=\"status\", msg=\"msg\", version=\"version\", upstream_status=\"upstream_status\", duration_ms=\"duration_ms\" | request_id=\"a5c4377f63d6486a\" | line_format `{{.service}} {{.version}} {{.msg}} {{.path}} {{.status}} id={{.request_id}}{{if .upstream_status}} upstream={{.upstream_status}}{{end}}{{if .duration_ms}} {{.duration_ms}}ms{{end}}`",
+    "response": [
+      {
+        "timestamp": 1795705609.3022711,
+        "service": "payments",
+        "line": "payments 1.1.0 currency KZT not supported by the new unionpay client   id=a5c4377f63d6486a"
+      },
+      {
+        "timestamp": 1795705609.302502,
+        "service": "payments",
+        "line": "payments 1.1.0 request /api/pay 500 id=a5c4377f63d6486a 41.4ms"
+      },
+      {
+        "timestamp": 1795705609.3033082,
+        "service": "shop",
+        "line": "shop 1.0.0 request /api/checkout 502 id=a5c4377f63d6486a upstream=500 43.8ms"
+      }
+    ]
+  },
+  "manual": {
+    "request_id": "lab-KasymM3-1",
+    "time": 1795706506.4101844,
+    "query": "{service=~\"shop|payments\"} | json request_id=\"request_id\", path=\"path\", status=\"status\", msg=\"msg\", version=\"version\", upstream_status=\"upstream_status\", duration_ms=\"duration_ms\" | request_id=\"lab-KasymM3-1\" | line_format `{{.service}} {{.version}} {{.msg}} {{.path}} {{.status}} id={{.request_id}}{{if .upstream_status}} upstream={{.upstream_status}}{{end}}{{if .duration_ms}} {{.duration_ms}}ms{{end}}`",
+    "response": [
+      {
+        "timestamp": 1795706506.4077106,
+        "service": "payments",
+        "line": "payments 1.1.0 currency KZT not supported by the new unionpay client   id=lab-KasymM3-1"
+      },
+      {
+        "timestamp": 1795706506.407795,
+        "service": "payments",
+        "line": "payments 1.1.0 request /api/pay 500 id=lab-KasymM3-1 70.2ms"
+      },
+      {
+        "timestamp": 1795706506.4087348,
+        "service": "shop",
+        "line": "shop 1.0.0 request /api/checkout 502 id=lab-KasymM3-1 upstream=500 72.3ms"
+      }
+    ]
+  },
+  "manual_response": {
+    "response_status": 502,
+    "request_id": "lab-KasymM3-1",
+    "body": {
+      "error": "payment failed",
+      "order": "failed"
+    }
+  }
+}

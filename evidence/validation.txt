@@ -1,0 +1,15 @@
+Checking /etc/prometheus/lab/rules.yml
+  SUCCESS: 10 rules found
+
+
+Checking '/etc/alertmanager/lab/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 2 receivers
+ - 0 templates
+
+
+severity=page alertname=TargetDown → pager
+severity=ticket alertname=ServiceHttpErrorRatioHigh → tickets

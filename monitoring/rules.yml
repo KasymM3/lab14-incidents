@@ -1,0 +1,71 @@
+groups:
+  - name: shoplab-availability
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 30s
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.job }} is down"
+          runbook_url: https://github.com/KasymM3/lab14-incidents/blob/main/runbooks/target-down.md
+
+      - record: job:http_requests:rate5m
+        expr: sum by (job) (rate(http_requests_total{job=~"shop|payments",route=~"/api/.*"}[5m]))
+
+      - record: job:http_errors:ratio_rate5m
+        expr: |
+          (sum by (job) (rate(http_requests_total{job=~"shop|payments",route=~"/api/.*",status=~"5.."}[5m]))
+           or 0 * job:http_requests:rate5m)
+          / job:http_requests:rate5m
+
+      - alert: ServiceHttpErrorRatioHigh
+        expr: job:http_errors:ratio_rate5m > 0.05 and on (job) job:http_requests:rate5m >= 0.2
+        for: 1m
+        labels: { severity: ticket }
+        annotations:
+          summary: '{{ $labels.job }} returned {{ $value | humanizePercentage }} HTTP 5xx over 5m'
+          runbook_url: https://github.com/KasymM3/lab14-incidents/blob/main/runbooks/service-http-errors.md
+
+  - name: checkout-slo
+    rules:
+      - record: job:checkout_errors:ratio_rate5m
+        expr: |
+          (sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout",status=~"5.."}[5m]))
+           or 0 * sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[5m])))
+          / sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[5m]))
+
+      - record: job:checkout_errors:ratio_rate30m
+        expr: |
+          (sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout",status=~"5.."}[30m]))
+           or 0 * sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[30m])))
+          / sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[30m]))
+
+      - record: job:checkout_errors:ratio_rate1h
+        expr: |
+          (sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout",status=~"5.."}[1h]))
+           or 0 * sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[1h])))
+          / sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[1h]))
+
+      - record: job:checkout_errors:ratio_rate6h
+        expr: |
+          (sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout",status=~"5.."}[6h]))
+           or 0 * sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[6h])))
+          / sum by (job) (rate(http_requests_total{job="shop",route="/api/checkout"}[6h]))
+
+      - alert: CheckoutBurnFast
+        expr: |
+          (job:checkout_errors:ratio_rate1h / 0.005 > 14.4)
+          and on (job) (job:checkout_errors:ratio_rate5m / 0.005 > 14.4)
+        labels: { severity: page }
+        annotations:
+          summary: 'Checkout error budget is burning at {{ printf "%.1f" $value }}x over 1h'
+          runbook_url: https://github.com/KasymM3/lab14-incidents/blob/main/runbooks/checkout-slo.md
+
+      - alert: CheckoutBurnSlow
+        expr: |
+          (job:checkout_errors:ratio_rate6h / 0.005 > 6)
+          and on (job) (job:checkout_errors:ratio_rate30m / 0.005 > 6)
+        labels: { severity: ticket }
+        annotations:
+          summary: 'Checkout error budget is burning at {{ printf "%.1f" $value }}x over 6h'
+          runbook_url: https://github.com/KasymM3/lab14-incidents/blob/main/runbooks/checkout-slo.md
